@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Traders Fastping - 해외 금융 플랫폼 한국어 자동 전환</title>
-  <meta name="description" content="해외 금융 플랫폼 화면 속도를 최적화하고, 4,600개 이상의 트레이딩 전문 용어 사전이 한국어 번역을 적용하는 Chrome 확장 프로그램." />
+  <meta name="description" content="해외 금융 플랫폼 화면 속도를 최적화하고, 4,887개 트레이딩 전문 용어 사전이 정확한 번역을 적용합니다. 브라우저 확장 한 번으로 즉시 적용." />
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="canonical" href="https://tradersfastping.com/install" />
   <meta property="og:url" content="https://tradersfastping.com/install" />
   <meta property="og:title" content="Traders Fastping - 해외 금융 플랫폼 한국어 자동 전환" />
-  <meta property="og:description" content="4,600개 이상의 트레이딩 용어 사전으로 해외 거래소를 번역하는 Chrome 확장 프로그램." />
+  <meta property="og:description" content="4,887개 트레이딩 전문 용어 사전 + Google AI 번역. 브라우저 확장 한 번으로 즉시 적용." />
   <meta property="og:image" content="https://tradersfastping.com/logo.png" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18059114216"></script>
   <script>
@@ -17,12 +17,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'AW-18059114216');
-    // 스토어 설치 버튼을 눌렀을 때만 전환으로 집계
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest && e.target.closest('a[href^="https://chromewebstore.google.com/"]');
-      if (!link) return;
-      gtag('event', 'conversion', { 'send_to': 'AW-18059114216/8A1uCJ6KtJQcEOjtoKND', 'value': 1.0, 'currency': 'KRW' });
-    });
+    gtag('event', 'conversion', {'send_to': 'AW-18059114216/8A1uCJ6KtJQcEOjtoKND', 'value': 1.0, 'currency': 'KRW'});
   </script>
   <style>
     @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
@@ -56,11 +51,8 @@
     .cta { text-align: center; padding: 60px 24px 100px; border-top: 1px solid rgba(255,255,255,0.06); }
     .cta h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
     .cta p { color: #9DA3B4; margin-bottom: 36px; font-size: 16px; }
-    .notice { max-width: 560px; margin: 16px auto 0 !important; font-size: 12.5px !important; color: #B8BDC9 !important; line-height: 1.7; }
-    .notice strong { color: #E8ECF1; }
-    .notice a { color: #FF8A80; }
-    .footer { margin-top: 48px; font-size: 13px; color: #8A90A0; line-height: 1.8; }
-    .footer a { color: #B8BDC9; }
+    .footer { margin-top: 48px; font-size: 13px; color: #3A3F4E; }
+    .footer a { color: #555C6E; }
     @media (max-width: 768px) {
       .hero h1 { font-size: 2rem; }
       .pairs { grid-template-columns: repeat(2, 1fr); }
@@ -72,16 +64,15 @@
 
   <nav>
     <a href="/" class="nav-logo">Traders <span>Fastping</span></a>
-    <a href="https://chromewebstore.google.com/detail/traders-fastping/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" class="btn">확장 프로그램 설치</a>
+    <a href="https://chromewebstore.google.com/detail/traders-fastping/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" class="btn">지금 적용하기 →</a>
   </nav>
 
   <section class="hero">
     <div class="tag">HYBRID ENGINE</div>
     <h1>패스트핑 속도 최적화 +<br><span>트레이딩 전문 번역</span></h1>
-    <p>해외 금융 플랫폼 화면 속도를 최적화하고, 4,600개 이상의 트레이딩 전문 용어 사전이 정확한 번역을 적용합니다.</p>
-    <a href="https://chromewebstore.google.com/detail/traders-fastping/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" class="btn btn-lg">Chrome 확장 프로그램 설치</a>
-    <div class="hero-sub">무료 · Chrome 브라우저 · 87개 거래소 지원</div>
-    <p class="notice"><strong>설치 전 안내</strong> · 이 확장 프로그램에는 거래소 제휴(추천) 코드 기능이 있습니다. 해당 코드로 가입하면 개발자가 수수료를 받을 수 있으며, 패널에서 켜고 끌 수 있습니다. v8.1.0 이하에서는 번역할 때 화면의 영문 텍스트가 Google 번역으로 전송되며, v8.2.0부터는 전송하지 않고 기기 안에서 번역합니다. <a href="/privacy.html">자세히 보기</a></p>
+    <p>해외 금융 플랫폼 화면 속도를 최적화하고, 4,887개 트레이딩 전문 용어 사전이 정확한 번역을 적용합니다.</p>
+    <a href="https://chromewebstore.google.com/detail/traders-fastping/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" class="btn btn-lg">Chrome에서 바로 적용하기</a>
+    <div class="hero-sub">무료 · Chrome 브라우저 · 95개 해외 금융 플랫폼 지원</div>
   </section>
 
   <section class="section">
@@ -105,27 +96,26 @@
       <div class="step">
         <div class="step-num">01</div>
         <h3>사전 매칭</h3>
-        <p>4,600개 이상의 전문 용어 사전으로 트레이딩 용어 즉시 변환</p>
+        <p>4,887개 전문 용어 사전으로 트레이딩 용어 즉시 변환</p>
       </div>
       <div class="step">
         <div class="step-num">02</div>
         <h3>AI 번역</h3>
-        <p>긴 문장은 Chrome 내장 번역기로 기기 안에서 처리 (v8.2.0부터)</p>
+        <p>나머지 텍스트를 Google 번역 AI로 자동 처리</p>
       </div>
       <div class="step">
         <div class="step-num">03</div>
         <h3>오역 보정</h3>
-        <p>자주 틀리는 트레이딩 용어를 자동 교정</p>
+        <p>GT 오역 패턴 150+ 자동 교정으로 정확도 향상</p>
       </div>
     </div>
   </section>
 
   <section class="cta">
-    <h2>확장 프로그램을 설치해 보세요</h2>
-    <p>87개 거래소 지원 · 무료 Chrome 확장 프로그램</p>
-    <a href="https://chromewebstore.google.com/detail/traders-fastping/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" class="btn btn-lg">Chrome 확장 프로그램 설치</a>
-    <p class="notice"><strong>설치 전 안내</strong> · 이 확장 프로그램에는 거래소 제휴(추천) 코드 기능이 있습니다. 해당 코드로 가입하면 개발자가 수수료를 받을 수 있으며, 패널에서 켜고 끌 수 있습니다. v8.1.0 이하에서는 번역할 때 화면의 영문 텍스트가 Google 번역으로 전송되며, v8.2.0부터는 전송하지 않고 기기 안에서 번역합니다. <a href="/privacy.html">자세히 보기</a></p>
-    <div class="footer">© 2026 TradersFastping · <a href="/">홈으로 돌아가기</a> · <a href="/privacy.html">개인정보처리방침</a><br>Google Chrome™ 및 Chrome 웹 스토어는 Google LLC의 상표입니다.</div>
+    <h2>지금 바로 적용해보세요</h2>
+    <p>95개 해외 금융 플랫폼 · 브라우저 확장 한 번으로 즉시 적용</p>
+    <a href="https://chromewebstore.google.com/detail/traders-fastping/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" class="btn btn-lg">Chrome에서 바로 적용하기</a>
+    <div class="footer">© 2025 TradersFastping · <a href="/">홈으로 돌아가기</a></div>
   </section>
 
 </body>

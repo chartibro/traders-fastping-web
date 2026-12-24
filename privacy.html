@@ -24,68 +24,59 @@
 <body>
   <div class="container">
     <h1>개인정보처리방침</h1>
-    <p class="subtitle">Traders Fastping Chrome Extension · 최종 수정일: 2026년 12월 23일</p>
+    <p class="subtitle">Traders Fastping Chrome Extension · 최종 수정일: 2026년 3월 9일</p>
 
     <h2>1. 개요</h2>
     <p>Traders Fastping(이하 "본 확장 프로그램")은 사용자의 개인정보를 소중히 여기며, 관련 법령을 준수합니다. 본 방침은 확장 프로그램이 어떤 정보를 수집하고 사용하는지 안내합니다.</p>
 
-    <h2>2. 처리하는 정보</h2>
-    <p><strong>개발자는 확장 프로그램을 통해 사용자의 데이터를 자체 서버로 수집하지 않습니다.</strong> v8.2.0부터는 화면 텍스트를 외부로 전송하지 않습니다.</p>
+    <h2>2. 수집하는 정보</h2>
+    <p><strong>본 확장 프로그램은 사용자의 개인정보를 수집하지 않습니다.</strong></p>
     <ul>
-      <li><strong>웹페이지 텍스트</strong>: 번역이 켜져 있으면 지원 사이트 화면의 텍스트를 읽어, 용어는 확장 프로그램의 사전으로, 긴 문장은 Chrome 내장 번역기로 <strong>기기 안에서</strong> 번역합니다. 화면 텍스트는 저장하거나 전송하지 않습니다. v8.1.0 이하는 번역이 켜져 있으면 영문 텍스트를 Google 번역으로 전송하고, 번역되지 않은 문구를 브라우저에 저장합니다. 저장된 문구는 v8.2.0으로 업데이트할 때 삭제됩니다. 일반 사이트에서도 작동하도록 사용자가 설정하면 해당 사이트에도 적용됩니다.</li>
-      <li><strong>사이트 주소</strong>: 지원 사이트와 가입 페이지인지 판단하기 위해 브라우저 안에서만 확인하며, 방문 기록으로 저장하거나 전송하지 않습니다.</li>
-      <li><strong>설정값</strong>: 기능 ON/OFF 설정은 chrome.storage.sync에 저장되며, Chrome 동기화를 켠 경우 사용자의 Google 계정을 통해 기기 간에 동기화됩니다. 사용하지 않도록 지정한 사이트의 주소도 이 설정에 포함됩니다. 번역 사전과 사용자가 등록한 '내 용어 사전'은 브라우저 로컬 저장소에만 저장됩니다.</li>
+      <li>이름, 이메일, 전화번호 등 개인식별정보를 수집하지 않습니다.</li>
+      <li>브라우징 기록, 방문 사이트 목록을 수집하거나 외부로 전송하지 않습니다.</li>
+      <li>모든 설정 데이터(기능 ON/OFF, 언어 설정 등)는 사용자의 브라우저 로컬 저장소(chrome.storage)에만 저장됩니다.</li>
     </ul>
 
     <h2>3. 권한 사용 목적</h2>
     <ul>
-      <li><strong>storage</strong>: 사용자 설정(속도 최적화, 번역 ON/OFF, 제휴 코드 설정)과 번역 사전 저장</li>
+      <li><strong>storage</strong>: 사용자 설정(속도 최적화, 번역 ON/OFF, 제휴 코드 설정)을 브라우저에 저장</li>
       <li><strong>declarativeNetRequest</strong>: 거래소 사이트의 불필요한 트래커/분석 스크립트 차단으로 속도 최적화</li>
-      <li><strong>alarms</strong>: 번역 사전과 제휴 코드 목록의 주기적 업데이트 확인(12시간 간격)</li>
-      <li><strong>host_permissions (all URLs)</strong>: 지원 거래소·트레이딩 사이트와 사용자가 허용한 일반 사이트에서 번역 및 속도 최적화를 적용하기 위해 필요</li>
+      <li><strong>alarms</strong>: 번역 사전의 주기적 업데이트 확인</li>
+      <li><strong>host_permissions (all URLs)</strong>: 87개 해외 거래소 사이트에서 번역 및 속도 최적화를 적용하기 위해 필요</li>
     </ul>
 
     <h2>4. 외부 데이터 통신</h2>
     <ul>
-      <li><strong>Chrome 언어 파일</strong>: 내장 번역기를 처음 사용할 때 Chrome이 언어 파일을 내려받습니다. 웹페이지 내용은 전송하지 않습니다.</li>
-      <li><strong>Google Drive(drive.google.com)</strong>: 번역 사전과 제휴 코드 목록을 내려받습니다. 이때 웹페이지 내용은 전송하지 않습니다.</li>
-      <li>위 통신 과정에서 IP 주소 등 접속 정보가 Google에 전달될 수 있으며, Google의 처리는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 따릅니다.</li>
+      <li>번역 사전 업데이트를 위해 주기적으로 외부 서버에서 사전 데이터를 다운로드합니다.</li>
+      <li>이 과정에서 사용자의 개인정보나 브라우징 데이터는 전송되지 않습니다.</li>
     </ul>
 
     <div class="highlight">
       <h3>5. 제휴(Affiliate) 프로그램 안내</h3>
       <p>본 확장 프로그램은 일부 거래소의 제휴 프로그램에 참여하고 있습니다.</p>
       <ul>
-        <li>이 기능을 켜면 지원 거래소의 회원가입 페이지에서 제휴 코드 사용 여부를 묻습니다. 사용자가 버튼을 눌러야만 코드를 입력하거나 제휴 가입 페이지로 이동합니다.</li>
-        <li>이 기능은 v8.2.0부터 <strong>기본으로 꺼져 있습니다.</strong> v8.1.0 이하에서는 기본으로 켜져 있고 코드가 자동으로 입력될 수 있으므로, 원하지 않으면 패널에서 끄거나 업데이트해 주세요.</li>
+        <li>지원 거래소 회원가입 시 추천/할인 코드가 자동으로 적용될 수 있습니다.</li>
+        <li>이 기능은 <strong>최초 설치 시 명시적으로 안내</strong>되며, 사용자가 동의/거부를 선택할 수 있습니다.</li>
         <li>확장 프로그램 패널에서 <strong>언제든지 ON/OFF 전환</strong>이 가능합니다.</li>
-        <li>해당 코드로 가입하면 개발자가 거래소로부터 수수료를 받을 수 있습니다. 수익은 무료 서비스 유지 및 번역 사전 업데이트에 사용됩니다.</li>
-        <li>수수료 할인 여부와 할인율은 거래소와 시점에 따라 다르므로, 가입 전 거래소의 안내를 확인해 주세요.</li>
+        <li>제휴 수익은 무료 서비스 유지 및 번역 사전 업데이트에 사용됩니다.</li>
+        <li>사용자에게 추가 비용이 발생하지 않으며, 오히려 수수료 할인 혜택을 받을 수 있습니다.</li>
       </ul>
     </div>
 
     <h2>6. 데이터 보관 및 삭제</h2>
-    <p>확장 프로그램을 삭제하면 브라우저에 저장된 설정과 번역 사전이 삭제됩니다. v8.1.0 이하에서 Google 번역으로 전송된 텍스트의 보관은 Google의 정책을 따릅니다.</p>
+    <p>모든 데이터는 사용자의 브라우저에만 저장됩니다. 확장 프로그램을 삭제하면 모든 저장 데이터가 함께 삭제됩니다.</p>
 
     <h2>7. 제3자 제공</h2>
-    <p>사용자 데이터를 제3자에게 전달하지 않습니다(v8.1.0 이하의 Google 번역 전송 제외). 사용자 데이터를 판매하거나, 광고 또는 신용 평가에 사용하지 않습니다.</p>
-    <p>v8.2.0부터 본 확장 프로그램의 사용자 데이터 이용은 제한적 사용(Limited Use) 요건을 포함한 <a href="https://developer.chrome.com/docs/webstore/program-policies/policies" target="_blank" rel="noopener">Chrome 웹 스토어 사용자 데이터 정책</a>을 준수합니다.</p>
+    <p>본 확장 프로그램은 어떠한 사용자 데이터도 제3자에게 판매, 전달, 공유하지 않습니다.</p>
 
-    <h2>8. 홈페이지(tradersfastping.com)의 정보 처리</h2>
-    <ul>
-      <li><strong>Google Ads</strong>: 광고 성과 측정을 위해 쿠키와 페이지 방문, 설치 버튼 클릭 정보를 처리합니다. 이는 홈페이지에만 해당하며 확장 프로그램에는 포함되지 않습니다.</li>
-      <li><strong>문의 폼</strong>: 입력한 이름, 이메일, 문의 내용은 답변을 위해 Formspree를 통해 개발자에게 전달됩니다.</li>
-      <li><strong>글꼴</strong>: jsDelivr와 Google Fonts에서 글꼴을 내려받으며, 이때 IP 주소 등 접속 정보가 전달될 수 있습니다.</li>
-    </ul>
-
-    <h2>9. 방침 변경</h2>
+    <h2>8. 방침 변경</h2>
     <p>본 개인정보처리방침은 필요에 따라 변경될 수 있으며, 변경 시 본 페이지를 통해 공지합니다.</p>
 
-    <h2>10. 문의</h2>
+    <h2>9. 문의</h2>
     <ul>
       <li>이메일: <a href="mailto:sejiny007@gmail.com">sejiny007@gmail.com</a></li>
       <li>텔레그램: <a href="https://t.me/CHARTI_BRO" target="_blank">@CHARTI_BRO</a></li>
-      <li>홈페이지: <a href="https://tradersfastping.com/">https://tradersfastping.com/</a></li>
+      <li>홈페이지: <a href="https://chartibro.github.io/traders-fastping-web/">https://chartibro.github.io/traders-fastping-web/</a></li>
     </ul>
 
     <div class="footer">
