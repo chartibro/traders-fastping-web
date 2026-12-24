@@ -41,16 +41,16 @@ const TOP_COLORS = {
 };
 
 const FEATURES = [
-  { icon: "⚡", title: "패스트핑 속도 부스터", desc: "불필요한 요소 및 호가창 렌더링 최적화로 반응속도를 개선합니다. DNS 프리페치·프리커넥트로 124개 사이트를 부스트.", tag: "FASTPING", accent: "#F7A600" },
-  { icon: "🌐", title: "트레이딩 전문 번역", desc: "전문 금융 용어에 최적화된 한국어 번역을 제공합니다. 4,800+ 전문 사전과 구글 번역 AI의 하이브리드 엔진으로 오역 없는 트레이딩.", tag: "TRANSLATE", accent: "#F7A600" },
-  { icon: "🔒", title: "완전한 프라이버시", desc: "사용자 데이터를 수집·저장·전송하지 않습니다. 로그인 불필요, 모든 번역 사전이 로컬에 내장되어 있으며, 설정값(ON/OFF)만 Chrome Storage에 저장됩니다.", tag: "PRIVACY", accent: "#00E676" },
+  { icon: "⚡", title: "패스트핑 속도 부스터", desc: "트래커 스크립트 차단, 불필요한 요소 숨김, 호가창 렌더링 최적화로 브라우저의 화면 부담을 줄입니다. 거래소 서버의 체결 속도나 네트워크 지연을 바꾸지는 않습니다.", tag: "FASTPING", accent: "#F7A600" },
+  { icon: "🌐", title: "트레이딩 전문 번역", desc: "전문 금융 용어에 최적화된 한국어 번역을 제공합니다. 매매 용어는 4,600개 이상의 전용 사전으로 번역하고, v8.2.0부터 긴 문장은 Chrome 내장 번역기로 기기 안에서 번역합니다.", tag: "TRANSLATE", accent: "#F7A600" },
+  { icon: "🔒", title: "투명한 데이터 처리", desc: "로그인이 필요 없고 개발자 서버로 데이터를 보내지 않습니다. v8.2.0부터 화면 텍스트를 외부로 보내지 않고 기기 안에서 번역합니다.", tag: "PRIVACY", accent: "#00E676" },
 ];
 
 const STATS = [
-  { value: "4887", label: "번역 사전 항목", suffix: "+" },
+  { value: "4887", label: "번역 사전 항목", suffix: "개" },
   { value: "87", label: "지원 거래소", suffix: "개" },
   { value: "124", label: "속도최적화 사이트", suffix: "개" },
-  { value: "24/7", label: "자동 업데이트", suffix: "" },
+  { value: "12", label: "사전 업데이트 확인 주기", suffix: "시간" },
 ];
 
 const DICT_EXAMPLES = [
@@ -63,15 +63,16 @@ const DICT_EXAMPLES = [
 ];
 
 const WORKFLOW = [
-  { step: "01", title: "크롬 확장 설치", desc: "Chrome 웹스토어에서 원클릭 설치", icon: "📦" },
-  { step: "02", title: "거래소 접속", desc: "87개 해외 거래소 어디든 접속", icon: "🌍" },
-  { step: "03", title: "속도 부스트 & 전문 번역", desc: "속도는 패스트핑, 해석은 딥러닝", icon: "✨" },
+  { step: "01", title: "크롬 확장 설치", desc: "Chrome 웹 스토어에서 확장 프로그램 설치", icon: "📦" },
+  { step: "02", title: "거래소 접속", desc: "지원하는 87개 거래소에 접속", icon: "🌍" },
+  { step: "03", title: "속도 부스트 & 전문 번역", desc: "화면 최적화와 용어 번역이 자동 적용", icon: "✨" },
 ];
 
 const CHANGELOG = [
-  { ver: "v7.2.0", date: "2025.03", items: ["87개 코인거래소 한글화 지원", "124개 사이트 속도 최적화", "상위 87개 거래소 전체 커버"] },
-  { ver: "v7.1.3", date: "2025.02", items: ["외부 사전 실시간 업데이트", "GT 오역 보정 150+ 패턴"] },
-  { ver: "v7.0.0", date: "2025.01", items: ["외부 dictionary.json 통합 관리", "사전·보존단어·래퍼럴 일괄 로딩"] },
+  { ver: "v8.1.0", date: "2026.04", items: ["등록되지 않은 일반 사이트에서는 기본적으로 작동하지 않도록 분리", "트래커 차단 규칙을 지원 사이트에만 적용"] },
+  { ver: "v7.2.0", date: "2026.03", items: ["87개 코인거래소 한글화 지원", "124개 사이트 속도 최적화"] },
+  { ver: "v7.1.3", date: "2026.03", items: ["외부 사전 주기적 업데이트", "Google 번역 오역 보정"] },
+  { ver: "v7.0.0", date: "2026.03", items: ["외부 dictionary.json 통합 관리", "사전·보존단어·추천 코드 일괄 로딩"] },
 ];
 
 
@@ -145,9 +146,18 @@ function ExchangeGrid() {
           <button onClick={() => setShowAll(true)} style={{ padding: "10px 28px", borderRadius: 10, border: "1px solid rgba(229,57,53,0.2)", background: "rgba(229,57,53,0.05)", color: "#E53935", fontSize: 13.5, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }}>87개 거래소 모두 보기 ↓</button>
         </div>
       ) : (
-        <div style={{ textAlign: "center", marginTop: 20, fontSize: 12.5, color: "#D4D4D4", fontFamily: "'JetBrains Mono', monospace" }}>상위 87개 거래소 지원 · v7.2.0</div>
+        <div style={{ textAlign: "center", marginTop: 20, fontSize: 12.5, color: "#D4D4D4", fontFamily: "'JetBrains Mono', monospace" }}>87개 거래소 지원 · v8.1.0</div>
       )}
     </div>
+  );
+}
+
+// 설치 전에 제휴 코드와 번역 데이터 전송을 알린다 (Chrome 웹 스토어 정책)
+function InstallNotice() {
+  return (
+    <p style={{ maxWidth: 560, margin: "16px auto 40px", fontSize: 12.5, color: "#B8BDC9", lineHeight: 1.7 }}>
+      <strong style={{ color: "#E8ECF1" }}>설치 전 안내</strong> · 이 확장 프로그램에는 거래소 제휴(추천) 코드 기능이 있습니다. 해당 코드로 가입하면 개발자가 수수료를 받을 수 있으며, 패널에서 켜고 끌 수 있습니다. v8.1.0 이하에서는 번역할 때 화면의 영문 텍스트가 Google 번역으로 전송되며, v8.2.0부터는 전송하지 않고 기기 안에서 번역합니다. <a href="/privacy.html" style={{ color: "#FF8A80" }}>자세히 보기</a>
+    </p>
   );
 }
 
@@ -158,6 +168,8 @@ export default function App() {
   const [contactForm, setContactForm] = useState({ name: "", email: "", type: "광고 문의", message: "" });
   const [contactStatus, setContactStatus] = useState(null);
   const [showContact, setShowContact] = useState(false);
+  // 배경 영상은 넓은 화면에서만 내려받는다 (모바일 데이터 절약)
+  const [showVideo] = useState(() => window.matchMedia("(min-width: 769px) and (prefers-reduced-motion: no-preference)").matches);
   const canvasRef = useRef(null);
   const logoRef = useRef(null);
   const logoHover = useRef(false);
@@ -403,7 +415,7 @@ export default function App() {
         .ticker-track { animation: ticker-scroll 40s linear infinite; }
         .section-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #E53935; opacity: 0.8; }
         .dict-item { animation: dict-in 0.4s ease; }
-        @media (max-width: 768px) { .hero-title { font-size: 1.75rem !important; } .stat-grid { grid-template-columns: 1fr 1fr !important; } .feature-grid { grid-template-columns: 1fr !important; } .workflow-grid { grid-template-columns: 1fr !important; } .footer-grid { grid-template-columns: 1fr !important; } }
+        @media (max-width: 768px) { .nav-extra { display: none !important; } .contact-form { padding: 40px 20px !important; } .hero-title { font-size: 1.75rem !important; } .stat-grid { grid-template-columns: 1fr 1fr !important; } .feature-grid { grid-template-columns: 1fr !important; } .workflow-grid { grid-template-columns: 1fr !important; } .footer-grid { grid-template-columns: 1fr !important; } }
       `}</style>
 
       {/* PARTICLE NETWORK BACKGROUND */}
@@ -418,8 +430,8 @@ export default function App() {
       <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: "0 24px", height: 64, display: "flex", alignItems: "center", justifyContent: "space-between", background: "transparent", borderBottom: "none" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <span style={{ fontWeight: 600, fontSize: 16, letterSpacing: "-0.3px" }}>Traders <span style={{ color: "#E53935" }}>Fastping</span></span>
-          <div style={{ width: 1, height: 20, background: "rgba(255,255,255,0.1)", margin: "0 10px" }} />
-          <div className="nav-drop" style={{ position: "relative" }}>
+          <div className="nav-extra" style={{ width: 1, height: 20, background: "rgba(255,255,255,0.1)", margin: "0 10px" }} />
+          <div className="nav-drop nav-extra" style={{ position: "relative" }}>
             <span style={{ color: "#D4D4D4", fontSize: 16, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3, letterSpacing: "-0.2px" }}>Contact <span style={{ fontSize: 11 }}>▾</span></span>
             <div className="nav-drop-panel" style={{ position: "absolute", top: "100%", left: 0, paddingTop: 10, opacity: 0, pointerEvents: "none", transform: "translateY(-8px)", transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)" }}>
               <a href="#" onClick={(e) => { e.preventDefault(); setShowContact(true); }} style={{ display: "block", width: 260, padding: "16px 20px", borderRadius: 14, background: "rgba(12,18,30,0.98)", border: "1px solid rgba(255,255,255,0.15)", boxShadow: "0 20px 60px -12px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)", backdropFilter: "blur(20px)", textDecoration: "none", transition: "all 0.2s" }} onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(229,57,53,0.06)"; e.currentTarget.style.borderColor = "rgba(229,57,53,0.25)"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(12,18,30,0.98)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)"; }}>
@@ -428,8 +440,8 @@ export default function App() {
               </a>
             </div>
           </div>
-          <div style={{ width: 20 }} />
-          <div className="nav-drop" style={{ position: "relative" }}>
+          <div className="nav-extra" style={{ width: 20 }} />
+          <div className="nav-drop nav-extra" style={{ position: "relative" }}>
             <span style={{ color: "#D4D4D4", fontSize: 16, fontWeight: 500, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 3, letterSpacing: "-0.2px" }}>Telegram <span style={{ fontSize: 11 }}>▾</span></span>
             <div className="nav-drop-panel" style={{ position: "absolute", top: "100%", left: 0, paddingTop: 10, opacity: 0, pointerEvents: "none", transform: "translateY(-8px)", transition: "all 0.3s cubic-bezier(0.16, 1, 0.3, 1)" }}>
               <a href="https://t.me/CHARTI_BRO" target="_blank" rel="noopener noreferrer" style={{ display: "block", width: 260, padding: "16px 20px", borderRadius: 14, background: "rgba(12,18,30,0.98)", border: "1px solid rgba(255,255,255,0.15)", boxShadow: "0 20px 60px -12px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)", backdropFilter: "blur(20px)", textDecoration: "none", transition: "all 0.2s" }} onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(229,57,53,0.06)"; e.currentTarget.style.borderColor = "rgba(229,57,53,0.25)"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(12,18,30,0.98)"; e.currentTarget.style.borderColor = "rgba(255,255,255,0.15)"; }}>
@@ -440,18 +452,18 @@ export default function App() {
           </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 36, fontSize: 14, fontWeight: 400 }}>
-          <a href="#features" style={{ color: "#D4D4D4", textDecoration: "none", letterSpacing: "-0.2px" }}>기능</a>
-          <a href="#exchanges" style={{ color: "#D4D4D4", textDecoration: "none", letterSpacing: "-0.2px" }}>거래소</a>
-          <a href="#changelog" style={{ color: "#D4D4D4", textDecoration: "none", letterSpacing: "-0.2px" }}>업데이트</a>
+          <a href="#features" className="nav-extra" style={{ color: "#D4D4D4", textDecoration: "none", letterSpacing: "-0.2px" }}>기능</a>
+          <a href="#exchanges" className="nav-extra" style={{ color: "#D4D4D4", textDecoration: "none", letterSpacing: "-0.2px" }}>거래소</a>
+          <a href="#changelog" className="nav-extra" style={{ color: "#D4D4D4", textDecoration: "none", letterSpacing: "-0.2px" }}>업데이트</a>
           <a href="https://chromewebstore.google.com/detail/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "10px 24px", borderRadius: 8, color: "#fff", fontWeight: 600, fontSize: 14, textDecoration: "none" }}>다운로드</a>
         </div>
       </nav>
 
       {/* HERO */}
       <section style={{ position: "relative", paddingTop: 140, paddingBottom: 80, minHeight: "100vh", display: "flex", flexDirection: "column", justifyContent: "center", overflow: "hidden", background: "#1C1F26" }}>
-        <video autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0, opacity: 0.4 }}>
+        {showVideo && <video autoPlay muted loop playsInline style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", zIndex: 0, opacity: 0.4 }}>
           <source src={`${import.meta.env.BASE_URL}bg-video.mp4`} type="video/mp4" />
-        </video>
+        </video>}
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(28,31,38,0.7) 0%, rgba(28,31,38,0.4) 40%, rgba(28,31,38,0.6) 70%, rgba(28,31,38,0.95) 100%)", zIndex: 1, pointerEvents: "none" }} />
         {/* CSS Data Streams */}
         <div style={{ position: "absolute", inset: 0, zIndex: 1, pointerEvents: "none", overflow: "hidden" }}>
@@ -488,27 +500,28 @@ export default function App() {
                 requestAnimationFrame(() => { e.target.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`; });
               }}
               src={`${import.meta.env.BASE_URL}logo.png`} alt="Traders Fastping"
-              style={{ width: 360, height: 360, objectFit: "contain", filter: "drop-shadow(0 0 30px rgba(229,57,53,0.3))", cursor: "pointer", transition: "transform 0.4s ease-out", willChange: "transform" }} />
+              style={{ width: "min(360px, 100%)", height: "auto", aspectRatio: "1", objectFit: "contain", filter: "drop-shadow(0 0 30px rgba(229,57,53,0.3))", cursor: "pointer", transition: "transform 0.4s ease-out", willChange: "transform" }} />
           </div>
 
           <h1 className="hero-title" style={{ fontSize: "3.2rem", fontWeight: 700, lineHeight: 1.2, letterSpacing: "-1.5px", marginBottom: 28 }}>
-            버퍼없는 거래, 더 빠른 호가창,<br /><span className="text-gradient">이것이 당신의 진짜 실력입니다.</span>
+            더 가벼운 호가창,<br /><span className="text-gradient">한국어로 보는 해외 거래소.</span>
           </h1>
 
           <p style={{ fontSize: "1.1rem", color: "#D4D4D4", maxWidth: 620, margin: "0 auto 20px", lineHeight: 1.8, fontWeight: 400 }}>
-            불안정한 연결로 인한 슬리피지(Slippage)는 이제 그만.<br />트레이더스패스트핑으로 숨겨진 실력까지 모두 수익으로 연결하세요.
+            트래커와 불필요한 화면 요소를 줄이고,<br />트레이딩 용어에 맞춘 한국어 번역을 제공하는 Chrome 확장 프로그램입니다.
           </p>
 
           <p style={{ fontSize: "1.1rem", background: "linear-gradient(135deg, #E53935, #FF8A80)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", maxWidth: 620, margin: "0 auto 40px", lineHeight: 1.8, fontWeight: 500, textAlign: "center" }}>
-            해외 거래소도 국내처럼, 초고속 체결부터 전문 용어 완벽 번역까지
+            화면 최적화와 전문 용어 번역을 한 번에
           </p>
 
-          <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 52 }}>
+          <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginBottom: 20 }}>
             <a href="https://chromewebstore.google.com/detail/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" rel="noopener noreferrer" style={{ padding: "14px 32px", borderRadius: 10, color: "#D4D4D4", fontWeight: 500, fontSize: 15, textDecoration: "none", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, letterSpacing: "-0.2px", minWidth: 200 }}>
-              Chrome에 추가하기
+              Chrome 확장 프로그램 설치
             </a>
             <a href="#features" style={{ padding: "14px 32px", borderRadius: 10, color: "#D4D4D4", fontWeight: 500, fontSize: 15, textDecoration: "none", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)", display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, letterSpacing: "-0.2px", minWidth: 200 }}>기능 살펴보기</a>
           </div>
+          <InstallNotice />
 
           {/* Live Translation Demo */}
           <div className="glow-border" style={{ maxWidth: 500, margin: "0 auto", borderRadius: 16, background: "rgba(255,255,255,0.06)", backdropFilter: "blur(24px) saturate(1.4)", WebkitBackdropFilter: "blur(24px) saturate(1.4)", padding: "20px 28px", textAlign: "left" }}>
@@ -566,7 +579,7 @@ export default function App() {
             <div style={{ textAlign: "center", marginBottom: 64 }}>
               <div className="section-tag" style={{ marginBottom: 16 }}>CORE FEATURES</div>
               <h2 style={{ fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.8px", marginBottom: 16 }}>트레이딩에 집중하세요</h2>
-              <p style={{ color: "#D4D4D4", fontSize: 15, maxWidth: 480, margin: "0 auto", lineHeight: 1.7, fontWeight: 400 }}>호가창·주문 속도를 높이고, 전문 번역으로 더 빠르게 판단하세요.</p>
+              <p style={{ color: "#D4D4D4", fontSize: 15, maxWidth: 480, margin: "0 auto", lineHeight: 1.7, fontWeight: 400 }}>호가창 화면은 가볍게, 낯선 용어는 한국어로 확인하세요.</p>
             </div>
             <div className="feature-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
               {FEATURES.map((f, i) => (
@@ -609,13 +622,13 @@ export default function App() {
                         { label: "숨긴 요소", val: "12+", color: "#F7A600" },
                         { label: "부스트 사이트", val: "124", color: "#00B8D4" },
                       ] : i === 1 ? [
-                        { label: "전문 사전", val: "4,887", color: "#E53935" },
+                        { label: "전문 사전", val: "4,600+", color: "#E53935" },
                         { label: "AI 번역", val: "GT", color: "#F7A600" },
-                        { label: "오역 보정", val: "150+", color: "#00E676" },
+                        { label: "오역 보정", val: "자동", color: "#00E676" },
                       ] : [
-                        { label: "데이터 수집", val: "0", color: "#00E676" },
+                        { label: "개발자 서버 전송", val: "없음", color: "#00E676" },
                         { label: "로그인", val: "불필요", color: "#00E676" },
-                        { label: "로컬 저장", val: "100%", color: "#00E676" },
+                        { label: "문장 번역", val: "기기 안", color: "#F7A600" },
                       ]).map((m, j) => (
                         <div key={j} style={{
                           flex: 1, textAlign: "center", padding: "8px 4px",
@@ -645,12 +658,12 @@ export default function App() {
             <div>
               <div className="section-tag" style={{ marginBottom: 16 }}>HYBRID ENGINE</div>
               <h2 style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 20 }}>패스트핑 속도 최적화 +<br /><span style={{ background: "linear-gradient(135deg, #E53935, #FF8A80)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>트레이딩 전문 번역</span></h2>
-              <p style={{ color: "#D4D4D4", fontSize: 14.5, lineHeight: 1.8, marginBottom: 28 }}>호가창·주문·페이지 전환 속도를 최적화하고, 4,887개 트레이딩 전문 용어 사전이 정확한 번역을 적용합니다. 사전에 없는 텍스트만 Google 번역 AI가 처리합니다.</p>
+              <p style={{ color: "#D4D4D4", fontSize: 14.5, lineHeight: 1.8, marginBottom: 28 }}>호가창과 페이지의 화면 렌더링을 최적화하고, 4,600개 이상의 트레이딩 용어 사전을 적용합니다. v8.2.0부터 긴 문장은 Chrome 내장 번역기로 기기 안에서 번역합니다.</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
                 {[
                   { step: "1단계", label: "사전 매칭", desc: "전문용어를 트레이딩 용어로 즉시 변환" },
-                  { step: "2단계", label: "AI 번역", desc: "나머지 텍스트를 Google 번역으로 처리" },
-                  { step: "3단계", label: "오역 보정", desc: "GT 오역 패턴 150+ 자동 교정" },
+                  { step: "2단계", label: "문장 번역", desc: "긴 문장은 Chrome 내장 번역기로 기기 안에서 처리" },
+                  { step: "3단계", label: "오역 보정", desc: "자주 틀리는 트레이딩 용어 자동 교정" },
                 ].map((item, i) => (
                   <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
                     <div style={{ minWidth: 36, height: 36, borderRadius: 10, background: `rgba(229,57,53,${0.08 + i * 0.04})`, border: "1px solid rgba(229,57,53,0.15)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'JetBrains Mono', monospace", fontSize: 11, fontWeight: 700, color: "#E53935" }}>{item.step}</div>
@@ -691,7 +704,7 @@ export default function App() {
             <div style={{ textAlign: "center", marginBottom: 52 }}>
               <div className="section-tag" style={{ marginBottom: 16 }}>SUPPORTED EXCHANGES</div>
               <h2 style={{ fontSize: "2rem", fontWeight: 700, letterSpacing: "-0.8px", marginBottom: 12 }}><span className="text-gradient">87개</span> 코인거래소 지원</h2>
-              <p style={{ color: "#D4D4D4", fontSize: 15, maxWidth: 520, margin: "0 auto", lineHeight: 1.7 }}>상위 87개 글로벌 거래소를 모두 지원합니다.<br />속도 최적화 · 트레이딩 전문 번역</p>
+              <p style={{ color: "#D4D4D4", fontSize: 15, maxWidth: 520, margin: "0 auto", lineHeight: 1.7 }}>국내외 87개 거래소를 지원합니다.<br />속도 최적화 · 트레이딩 전문 번역</p>
             </div>
             <ExchangeGrid />
           </div>
@@ -726,7 +739,7 @@ export default function App() {
         <div onClick={(e) => { if (e.target === e.currentTarget) { setShowContact(false); setContactStatus(null); } }} style={{ position: "fixed", inset: 0, zIndex: 200, background: "rgba(2,5,10,0.85)", backdropFilter: "blur(24px) saturate(1.2)", WebkitBackdropFilter: "blur(24px) saturate(1.2)", display: "flex", alignItems: "center", justifyContent: "center", padding: 24, animation: "modal-backdrop-in 0.4s ease" }}>
           <div style={{ maxWidth: 580, width: "100%", maxHeight: "90vh", overflowY: "auto", position: "relative", animation: "modal-panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1)" }}>
             <button onClick={() => { setShowContact(false); setContactStatus(null); }} style={{ position: "absolute", top: 20, right: 20, width: 40, height: 40, borderRadius: "50%", border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.04)", color: "#D4D4D4", fontSize: 18, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1, fontFamily: "inherit", transition: "all 0.3s", backdropFilter: "blur(10px)" }} onMouseEnter={(e) => { e.target.style.background = "rgba(255,255,255,0.1)"; e.target.style.color = "#E8ECF1"; }} onMouseLeave={(e) => { e.target.style.background = "rgba(255,255,255,0.04)"; e.target.style.color = "#D4D4D4"; }}>✕</button>
-            <form
+            <form className="contact-form"
               onSubmit={async (e) => {
                 e.preventDefault();
                 setContactStatus("sending");
@@ -751,7 +764,7 @@ export default function App() {
                 <h2 style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.8px", marginBottom: 10 }}>광고 · 협업 문의</h2>
                 <p style={{ color: "#D4D4D4", fontSize: 14, lineHeight: 1.7 }}>비즈니스 제안, 광고 문의, 기술 협업 등<br />무엇이든 편하게 연락주세요.</p>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: 16 }}>
                 <div>
                   <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#D4D4D4", marginBottom: 8, letterSpacing: 0.5, textTransform: "uppercase", fontFamily: "'JetBrains Mono', monospace" }}>이름 / 회사명</label>
                   <input
@@ -816,12 +829,13 @@ export default function App() {
             <div style={{ position: "absolute", top: "-50%", left: "50%", transform: "translateX(-50%)", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle, rgba(229,57,53,0.08), transparent 70%)", pointerEvents: "none" }} />
             <div style={{ position: "relative", zIndex: 1 }}>
               <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Traders Fastping" style={{ width: 112, height: 112, objectFit: "contain", marginBottom: 24, filter: "drop-shadow(0 0 20px rgba(229,57,53,0.3))" }} />
-              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 16 }}>번번이 간발의 차로 놓치셨나요?</h2>
-              <p style={{ color: "#D4D4D4", fontSize: 15, marginBottom: 36, lineHeight: 1.7 }}>수익을 부르는 가장 확실한 투자,<br />트레이더스패스트핑.</p>
+              <h2 style={{ fontSize: "1.75rem", fontWeight: 700, letterSpacing: "-0.5px", marginBottom: 16 }}>해외 거래소, 한국어로 이용해 보세요</h2>
+              <p style={{ color: "#D4D4D4", fontSize: 15, marginBottom: 36, lineHeight: 1.7 }}>화면 최적화와 트레이딩 용어 번역을 제공하는<br />무료 Chrome 확장 프로그램입니다.</p>
               <a href="https://chromewebstore.google.com/detail/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "16px 44px", borderRadius: 14, color: "#fff", fontWeight: 700, fontSize: 16, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10 }}>
-                Chrome 웹스토어에서 설치
+                Chrome 웹 스토어에서 확장 프로그램 설치
               </a>
-              <div style={{ marginTop: 20, fontSize: 12.5, color: "#D4D4D4" }}>무료 · 로그인 불필요 · 데이터 수집 없음 · 로컬 사전 내장</div>
+              <div style={{ marginTop: 20, fontSize: 12.5, color: "#D4D4D4" }}>무료 · 로그인 불필요</div>
+              <InstallNotice />
             </div>
           </div>
         </section>
@@ -867,7 +881,7 @@ export default function App() {
               <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Traders Fastping" style={{ width: 42, height: 42, borderRadius: 0, objectFit: "contain" }} />
               <span style={{ fontWeight: 700, fontSize: 15 }}>Traders <span style={{ color: "#E53935" }}>Fastping</span></span>
             </div>
-            <p style={{ fontSize: 13, color: "#D4D4D4", lineHeight: 1.7, maxWidth: 300 }}>호가창·주문·페이지 전환 속도를 최적화하고, 트레이딩 전문 번역을 제공하는 크롬 브라우저 확장 프로그램입니다.</p>
+            <p style={{ fontSize: 13, color: "#D4D4D4", lineHeight: 1.7, maxWidth: 300 }}>호가창과 페이지의 화면 렌더링을 최적화하고, 트레이딩 전문 번역을 제공하는 Chrome 브라우저용 확장 프로그램입니다.</p>
           </div>
           <div>
             <h4 style={{ fontSize: 12, fontWeight: 700, color: "#D4D4D4", letterSpacing: 1, textTransform: "uppercase", marginBottom: 16 }}>기능</h4>
@@ -884,14 +898,15 @@ export default function App() {
           <div>
             <h4 style={{ fontSize: 12, fontWeight: 700, color: "#D4D4D4", letterSpacing: 1, textTransform: "uppercase", marginBottom: 16 }}>링크</h4>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 13.5, color: "#D4D4D4" }}>
-              <a href="https://chromewebstore.google.com/detail/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" rel="noopener noreferrer" style={{ color: "#D4D4D4", textDecoration: "none" }}>Chrome 웹스토어</a><a href="#changelog" style={{ color: "#D4D4D4", textDecoration: "none" }}>업데이트 로그</a><span>문의하기</span>
+              <a href="https://chromewebstore.google.com/detail/ikmmhbmbnjjhojkdlebjohbamcenanil" target="_blank" rel="noopener noreferrer" style={{ color: "#D4D4D4", textDecoration: "none" }}>Chrome 웹 스토어</a><a href="#changelog" style={{ color: "#D4D4D4", textDecoration: "none" }}>업데이트 로그</a><a href="/privacy.html" style={{ color: "#D4D4D4", textDecoration: "none" }}>개인정보처리방침</a><a href="https://t.me/CHARTI_BRO" target="_blank" rel="noopener noreferrer" style={{ color: "#D4D4D4", textDecoration: "none" }}>Telegram</a><button type="button" onClick={() => setShowContact(true)} style={{ padding: 0, border: "none", background: "none", color: "#D4D4D4", font: "inherit", textAlign: "left", cursor: "pointer" }}>문의하기</button>
             </div>
           </div>
         </div>
         <div style={{ borderTop: "1px solid rgba(255,255,255,0.04)", paddingTop: 24, display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-          <span style={{ fontSize: 12, color: "#D4D4D4" }}>© 2025 Traders Fastping. All rights reserved.</span>
-          <span style={{ fontSize: 11, color: "#D4D4D4", fontFamily: "'JetBrains Mono', monospace" }}>v7.2.0 · 87 exchanges · 124 optimized sites</span>
+          <span style={{ fontSize: 12, color: "#D4D4D4" }}>© 2026 Traders Fastping. All rights reserved.</span>
+          <span style={{ fontSize: 11, color: "#D4D4D4", fontFamily: "'JetBrains Mono', monospace" }}>v8.1.0 · 87 exchanges · 124 optimized sites</span>
         </div>
+        <p style={{ marginTop: 16, fontSize: 11.5, color: "#9DA3B4", lineHeight: 1.7 }}>Google Chrome™ 및 Chrome 웹 스토어는 Google LLC의 상표입니다. 거래소 이름과 상표는 각 소유자의 자산이며, 지원 사이트를 안내하기 위해 표기했습니다. 본 서비스는 Google 및 표기된 거래소가 제작하거나 보증하지 않습니다.</p>
       </footer>
     </div>
   );
